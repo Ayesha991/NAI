@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Reveal } from './components/Reveal'
 import { ServiceIcon } from './components/ServiceIcon'
 import { HeroVisual, ProjectGraphic, SectorGraphic } from './components/Visuals'
@@ -14,6 +14,7 @@ import {
   services,
   trustHighlights,
 } from './data/naiData'
+import { arabicContent } from './data/naiDataAr'
 import {
   useActiveSection,
   useInViewport,
@@ -25,7 +26,88 @@ import './App.css'
 
 const SECTION_IDS = navLinks.map((l) => l.id)
 
+type Lang = 'en' | 'ar'
+
 export function App() {
+  const [lang, setLang] = useState<Lang>(() => {
+    if (typeof window === 'undefined') return 'en'
+    return window.localStorage.getItem('nai-lang') === 'ar' ? 'ar' : 'en'
+  })
+  const isAr = lang === 'ar'
+
+  useEffect(() => {
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr'
+    document.documentElement.lang = lang
+    window.localStorage.setItem('nai-lang', lang)
+  }, [isAr, lang])
+
+  const t = {
+    role: isAr ? arabicContent.companyInfo.role : 'HVAC CONTRACTOR',
+    eyebrow: isAr ? arabicContent.companyInfo.eyebrow : companyInfo.eyebrow,
+    heroTitleBefore: isAr ? arabicContent.companyInfo.heroTitleBefore : '48°C outside.',
+    heroTitleHighlight: isAr
+      ? arabicContent.companyInfo.heroTitleHighlight
+      : 'Effortlessly cool',
+    heroTitleAfter: isAr ? arabicContent.companyInfo.heroTitleAfter : 'inside.',
+    heroSubtitle: isAr
+      ? arabicContent.companyInfo.heroSubtitle
+      : companyInfo.heroSubtitle,
+    ctaPrimary: isAr ? arabicContent.companyInfo.ctaPrimary : 'Request a site survey',
+    ctaSecondary: isAr ? arabicContent.companyInfo.ctaSecondary : 'See what we install',
+    navCta: isAr ? arabicContent.companyInfo.navCta : 'Contact',
+    office: isAr ? arabicContent.companyInfo.office : companyInfo.office,
+    licenseNote: isAr ? arabicContent.companyInfo.licenseNote : companyInfo.licenseNote,
+    copyright: isAr ? arabicContent.companyInfo.copyright : companyInfo.copyright,
+    navLinks: isAr ? arabicContent.navLinks : navLinks,
+    trustHighlights: isAr ? arabicContent.trustHighlights : trustHighlights,
+    services: isAr ? arabicContent.services : services,
+    sectors: isAr ? arabicContent.sectors : sectors,
+    processSteps: isAr ? arabicContent.processSteps : processSteps,
+    selectedProjects: isAr ? arabicContent.selectedProjects : selectedProjects,
+    fitOutTrades: isAr ? arabicContent.fitOutTrades : fitOutTrades,
+    projectTypes: isAr ? arabicContent.projectTypes : projectTypes,
+    sections: isAr
+      ? arabicContent.sections
+      : {
+          servicesEyebrow: 'What we do',
+          servicesTitle: 'HVAC services, from design to installation',
+          sectorsEyebrow: 'Sectors',
+          sectorsTitle: 'Built for the way each building works',
+          processEyebrow: 'How we work',
+          processTitle: 'One team from survey to handover',
+          projectsEyebrow: 'Projects',
+          projectsTitle: 'Selected work',
+          fitOutEyebrow: 'Licensed Fit-Out',
+          fitOutTitle: 'Also licensed for fit-out works',
+          fitOutSubtitle: 'Supporting trades we can deliver alongside HVAC:',
+          brandsTitle: 'Equipment brands we install',
+        },
+    contact: isAr
+      ? arabicContent.contact
+      : {
+          title: 'Get a quote',
+          lead: 'Tell us about your project and we will arrange a site survey.',
+          mobileLabel: 'Mobile / WhatsApp',
+          emailLabel: 'Email',
+          officeLabel: 'Office',
+          nameLabel: 'Name',
+          namePlaceholder: 'Your full name',
+          phoneLabel: 'Phone',
+          phonePlaceholder: '+971 50 ...',
+          typeLabel: 'Project type',
+          messageLabel: 'Message',
+          messagePlaceholder:
+            'Location, building type, and scope (chilled water, VRF, ductwork)',
+          submit: 'Send request',
+          error: 'Please enter your name and phone number so we can reach you.',
+          successTitle: 'Request received',
+          successBodyPrefix: 'Thanks,',
+          successBodyMid: 'We have your details and will call you on',
+          successBodySuffix: 'to arrange the site survey.',
+          sendAnother: 'Send another request',
+        },
+  }
+
   const progressRef = useRef<HTMLDivElement | null>(null)
   const heroRef = useRef<HTMLElement | null>(null)
   const servicesRef = useRef<HTMLElement | null>(null)
@@ -37,7 +119,7 @@ export function App() {
   const processRef = useRef<HTMLElement | null>(null)
   const { activeStep, stepFloat, selectStep } = useScrollStep(
     processRef,
-    processSteps.length,
+    t.processSteps.length,
   )
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -61,7 +143,7 @@ export function App() {
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (!formData.name.trim() || !formData.phone.trim()) {
-      setFormError('Please enter your name and phone number so we can reach you.')
+      setFormError(t.contact.error)
       return
     }
     setFormError('')
@@ -91,11 +173,11 @@ export function App() {
             >
               <img src="/NAI White.png" alt="NAI - Nukhbat Al Itqan Technical Works" />
               <span className="brand-divider" aria-hidden="true" />
-              <span className="brand-role">HVAC CONTRACTOR</span>
+              <span className="brand-role">{t.role}</span>
             </a>
 
             <nav aria-label="Primary navigation" className="nav-desktop">
-              {navLinks.map((link) => (
+              {t.navLinks.map((link) => (
                 <a
                   key={link.id}
                   href={`#${link.id}`}
@@ -111,6 +193,14 @@ export function App() {
             </nav>
 
             <div className="header-actions">
+              <button
+                type="button"
+                className="lang-toggle"
+                onClick={() => setLang(isAr ? 'en' : 'ar')}
+                aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
+              >
+                {isAr ? 'EN' : 'عربي'}
+              </button>
               <a
                 href="#contact"
                 className="btn btn-primary btn-call"
@@ -120,7 +210,7 @@ export function App() {
                 }}
               >
                 <span className="cta-dot" aria-hidden="true" />
-                Contact
+                {t.navCta}
               </a>
               <button
                 type="button"
@@ -139,7 +229,7 @@ export function App() {
           {/* Mobile menu */}
           <div className={`mobile-drawer${mobileMenuOpen ? ' is-open' : ''}`}>
             <div className="mobile-drawer-inner">
-              {navLinks.map((link) => (
+              {t.navLinks.map((link) => (
                 <a
                   key={link.id}
                   href={`#${link.id}`}
@@ -152,6 +242,16 @@ export function App() {
                   {link.label}
                 </a>
               ))}
+              <button
+                type="button"
+                className="mobile-lang-btn"
+                onClick={() => {
+                  setLang(isAr ? 'en' : 'ar')
+                  setMobileMenuOpen(false)
+                }}
+              >
+                {isAr ? 'English' : 'العربية'}
+              </button>
               <a
                 href="#contact"
                 className="btn btn-primary mobile-call-btn"
@@ -161,7 +261,7 @@ export function App() {
                 }}
               >
                 <span className="cta-dot" aria-hidden="true" />
-                Contact
+                {t.navCta}
               </a>
             </div>
           </div>
@@ -175,17 +275,17 @@ export function App() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <Reveal delay={40}>
-                <span className="eyebrow">{companyInfo.eyebrow}</span>
+                <span className="eyebrow">{t.eyebrow}</span>
               </Reveal>
               <Reveal delay={110}>
                 <h1>
-                  48°C outside.{' '}
-                  <span className="hero-highlight">Effortlessly cool</span>{' '}
-                  inside.
+                  {t.heroTitleBefore}{' '}
+                  <span className="hero-highlight">{t.heroTitleHighlight}</span>{' '}
+                  {t.heroTitleAfter}
                 </h1>
               </Reveal>
               <Reveal delay={180}>
-                <p className="hero-lead">{companyInfo.heroSubtitle}</p>
+                <p className="hero-lead">{t.heroSubtitle}</p>
               </Reveal>
               <Reveal delay={250}>
                 <div className="hero-actions">
@@ -194,15 +294,17 @@ export function App() {
                     className="btn btn-primary btn-lg btn-arrow"
                     onClick={() => scrollToSection('contact')}
                   >
-                    Request a site survey
-                    <span className="btn-arrow-icon" aria-hidden="true">→</span>
+                    {t.ctaPrimary}
+                    <span className="btn-arrow-icon" aria-hidden="true">
+                      {isAr ? '←' : '→'}
+                    </span>
                   </button>
                   <button
                     type="button"
                     className="btn btn-outline-light btn-lg"
                     onClick={() => scrollToSection('services')}
                   >
-                    See what we install
+                    {t.ctaSecondary}
                   </button>
                 </div>
               </Reveal>
@@ -217,7 +319,7 @@ export function App() {
         {/* Trust Highlights Strip */}
         <section className="trust-strip" aria-label="Company highlights">
           <div className="container trust-grid">
-            {trustHighlights.map((item, idx) => (
+            {t.trustHighlights.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 70} className="trust-item">
                 <div className="trust-accent" />
                 <h3>{item.title}</h3>
@@ -237,13 +339,13 @@ export function App() {
             <div className="container">
               <Reveal>
                 <div className="section-header">
-                  <span className="eyebrow">What we do</span>
-                  <h2>HVAC services, from design to installation</h2>
+                  <span className="eyebrow">{t.sections.servicesEyebrow}</span>
+                  <h2>{t.sections.servicesTitle}</h2>
                 </div>
               </Reveal>
 
               <div className="services-grid">
-                {services.map((service, idx) => {
+                {t.services.map((service, idx) => {
                   const col = idx % 3
                   const row = Math.floor(idx / 3)
                   const start = idx * 0.08
@@ -289,13 +391,13 @@ export function App() {
           <div className="container">
             <Reveal>
               <div className="section-header">
-                <span className="eyebrow">Sectors</span>
-                <h2>Built for the way each building works</h2>
+                <span className="eyebrow">{t.sections.sectorsEyebrow}</span>
+                <h2>{t.sections.sectorsTitle}</h2>
               </div>
             </Reveal>
 
             <div className="sectors-grid">
-              {sectors.map((sector, idx) => (
+              {t.sectors.map((sector, idx) => (
                 <Reveal key={sector.id} delay={idx * 90} className="sector-card-wrap">
                   <article className="sector-card">
                     <SectorGraphic id={sector.id} />
@@ -320,8 +422,8 @@ export function App() {
             <div className="container process-grid">
               <div className="process-left">
                 <Reveal>
-                  <span className="eyebrow">How we work</span>
-                  <h2>One team from survey to handover</h2>
+                  <span className="eyebrow">{t.sections.processEyebrow}</span>
+                  <h2>{t.sections.processTitle}</h2>
                 </Reveal>
 
                 <div
@@ -329,7 +431,7 @@ export function App() {
                   role="tablist"
                   aria-label="Project delivery steps"
                 >
-                  {processSteps.map((item, idx) => {
+                  {t.processSteps.map((item, idx) => {
                     const isActive = idx === activeStep
                     return (
                       <Reveal key={item.step} delay={idx * 80}>
@@ -354,7 +456,7 @@ export function App() {
 
               <Reveal delay={160} variant="scale-in" className="process-right">
                 <div className="process-photo-card">
-                  {processSteps.map((step, idx) => {
+                  {t.processSteps.map((step, idx) => {
                     const enterProgress =
                       idx === 0
                         ? 1
@@ -394,13 +496,13 @@ export function App() {
           <div className="container">
             <Reveal>
               <div className="section-header">
-                <span className="eyebrow">Projects</span>
-                <h2>Selected work</h2>
+                <span className="eyebrow">{t.sections.projectsEyebrow}</span>
+                <h2>{t.sections.projectsTitle}</h2>
               </div>
             </Reveal>
 
             <div className="projects-grid">
-              {selectedProjects.map((project, idx) => (
+              {t.selectedProjects.map((project, idx) => (
                 <Reveal key={project.id} delay={idx * 90} className="project-card-wrap">
                   <article className="project-card">
                     <ProjectGraphic
@@ -424,20 +526,18 @@ export function App() {
               <div className="fitout-panel">
                 <div className="fitout-panel-head">
                   <div>
-                    <span className="eyebrow">Licensed Fit-Out</span>
-                    <h3>Also licensed for fit-out works</h3>
-                    <p className="fitout-subtitle">
-                      Supporting trades we can deliver alongside HVAC:
-                    </p>
+                    <span className="eyebrow">{t.sections.fitOutEyebrow}</span>
+                    <h3>{t.sections.fitOutTitle}</h3>
+                    <p className="fitout-subtitle">{t.sections.fitOutSubtitle}</p>
                   </div>
                 </div>
 
                 <div className="fitout-grid">
-                  {fitOutTrades.map((trade, idx) => (
+                  {t.fitOutTrades.map((trade, idx) => (
                     <div key={trade} className="fitout-item">
                       <span className="fitout-num">0{idx + 1}</span>
                       <span className="fitout-name">{trade}</span>
-                      {idx < fitOutTrades.length - 1 && (
+                      {idx < t.fitOutTrades.length - 1 && (
                         <span className="fitout-arrow" aria-hidden="true">
                           <svg viewBox="0 0 24 12" fill="none">
                             <path
@@ -458,8 +558,8 @@ export function App() {
 
             <Reveal delay={160}>
               <div className="brands-block">
-                <h3>Equipment brands we install</h3>
-                <div className="brands-marquee" aria-label="Supported HVAC equipment brands">
+                <h3>{t.sections.brandsTitle}</h3>
+                <div className="brands-marquee" dir="ltr" aria-label="Supported HVAC equipment brands">
                   <div className="brands-track">
                     {[...equipmentBrands, ...equipmentBrands].map((brand, i) => (
                       <span key={`${brand}-${i}`} className="brand-item">
@@ -477,29 +577,27 @@ export function App() {
         <section id="contact" className="section section-dark contact-section">
           <div className="container contact-grid">
             <Reveal className="contact-info">
-              <h2>Get a quote</h2>
-              <p className="contact-lead">
-                Tell us about your project and we will arrange a site survey.
-              </p>
+              <h2>{t.contact.title}</h2>
+              <p className="contact-lead">{t.contact.lead}</p>
 
               <div className="contact-details">
                 <div className="contact-detail-item">
-                  <span className="contact-label">Mobile / WhatsApp</span>
-                  <a href={companyInfo.phoneHref} className="contact-value-link">
+                  <span className="contact-label">{t.contact.mobileLabel}</span>
+                  <a href={companyInfo.phoneHref} className="contact-value-link" dir="ltr">
                     {companyInfo.phone}
                   </a>
                 </div>
 
                 <div className="contact-detail-item">
-                  <span className="contact-label">Email</span>
+                  <span className="contact-label">{t.contact.emailLabel}</span>
                   <a href={companyInfo.emailHref} className="contact-value-link">
                     {companyInfo.email}
                   </a>
                 </div>
 
                 <div className="contact-detail-item">
-                  <span className="contact-label">Office</span>
-                  <p className="contact-value-text">{companyInfo.office}</p>
+                  <span className="contact-label">{t.contact.officeLabel}</span>
+                  <p className="contact-value-text">{t.office}</p>
                 </div>
               </div>
             </Reveal>
@@ -509,11 +607,12 @@ export function App() {
                 {submitted ? (
                   <div className="quote-success" role="status">
                     <div className="success-badge">✓</div>
-                    <h3>Request received</h3>
+                    <h3>{t.contact.successTitle}</h3>
                     <p>
-                      Thanks, <strong>{formData.name}</strong>. We have your details and
-                      will call you on <strong>{formData.phone}</strong> to arrange the
-                      site survey.
+                      {t.contact.successBodyPrefix} <strong>{formData.name}</strong>
+                      {t.contact.successBodyMid}{' '}
+                      <strong dir="ltr">{formData.phone}</strong>{' '}
+                      {t.contact.successBodySuffix}
                     </p>
                     <button
                       type="button"
@@ -523,12 +622,12 @@ export function App() {
                         setFormData({
                           name: '',
                           phone: '',
-                          projectType: projectTypes[0],
+                          projectType: t.projectTypes[0],
                           message: '',
                         })
                       }}
                     >
-                      Send another request
+                      {t.contact.sendAnother}
                     </button>
                   </div>
                 ) : (
@@ -540,11 +639,11 @@ export function App() {
                     )}
 
                     <div className="form-field">
-                      <label htmlFor="quote-name">Name</label>
+                      <label htmlFor="quote-name">{t.contact.nameLabel}</label>
                       <input
                         id="quote-name"
                         type="text"
-                        placeholder="Your full name"
+                        placeholder={t.contact.namePlaceholder}
                         value={formData.name}
                         onChange={(e) =>
                           setFormData((prev) => ({ ...prev, name: e.target.value }))
@@ -554,11 +653,12 @@ export function App() {
                     </div>
 
                     <div className="form-field">
-                      <label htmlFor="quote-phone">Phone</label>
+                      <label htmlFor="quote-phone">{t.contact.phoneLabel}</label>
                       <input
                         id="quote-phone"
                         type="tel"
-                        placeholder="+971 50 ..."
+                        dir="ltr"
+                        placeholder={t.contact.phonePlaceholder}
                         value={formData.phone}
                         onChange={(e) =>
                           setFormData((prev) => ({ ...prev, phone: e.target.value }))
@@ -568,7 +668,7 @@ export function App() {
                     </div>
 
                     <div className="form-field">
-                      <label htmlFor="quote-type">Project type</label>
+                      <label htmlFor="quote-type">{t.contact.typeLabel}</label>
                       <select
                         id="quote-type"
                         value={formData.projectType}
@@ -579,7 +679,7 @@ export function App() {
                           }))
                         }
                       >
-                        {projectTypes.map((type) => (
+                        {t.projectTypes.map((type) => (
                           <option key={type} value={type}>
                             {type}
                           </option>
@@ -588,11 +688,11 @@ export function App() {
                     </div>
 
                     <div className="form-field">
-                      <label htmlFor="quote-message">Message</label>
+                      <label htmlFor="quote-message">{t.contact.messageLabel}</label>
                       <textarea
                         id="quote-message"
                         rows={4}
-                        placeholder="Location, building type, and scope (chilled water, VRF, ductwork)"
+                        placeholder={t.contact.messagePlaceholder}
                         value={formData.message}
                         onChange={(e) =>
                           setFormData((prev) => ({ ...prev, message: e.target.value }))
@@ -601,7 +701,7 @@ export function App() {
                     </div>
 
                     <button type="submit" className="btn btn-primary btn-submit">
-                      Send request
+                      {t.contact.submit}
                     </button>
                   </form>
                 )}
@@ -623,8 +723,8 @@ export function App() {
           </div>
 
           <div className="footer-meta">
-            <p>{companyInfo.copyright}</p>
-            <p className="footer-license">{companyInfo.licenseNote}</p>
+            <p>{t.copyright}</p>
+            <p className="footer-license">{t.licenseNote}</p>
           </div>
         </div>
       </footer>
