@@ -38,9 +38,9 @@ export const companyInfo = {
   shortName: 'NAI',
   fullName: 'Nukhbat Al Itqan Technical Works',
   eyebrow: 'HVAC contractor · Licensed in Dubai',
-  heroTitle: '48°C outside. Effortlessly cool inside.',
+  heroTitle: 'Air-conditioning installed right, for towers, villas and data centers.',
   heroSubtitle:
-    'Chilled-water systems, GI ductwork, VRF and ducted AC across the UAE — built for towers, villas and data centers, from first survey to handover.',
+    'We supply, install and replace chilled-water systems, ductwork, VRF and ducted AC across the UAE, from first survey to handover.',
   phone: '+971 50 996 6893',
   phoneHref: 'tel:+971509966893',
   whatsappHref: 'https://wa.me/971509966893',

@@ -44,16 +44,12 @@ export function App() {
   const t = {
     role: isAr ? arabicContent.companyInfo.role : 'HVAC CONTRACTOR',
     eyebrow: isAr ? arabicContent.companyInfo.eyebrow : companyInfo.eyebrow,
-    heroTitleBefore: isAr ? arabicContent.companyInfo.heroTitleBefore : '48°C outside.',
-    heroTitleHighlight: isAr
-      ? arabicContent.companyInfo.heroTitleHighlight
-      : 'Effortlessly cool',
-    heroTitleAfter: isAr ? arabicContent.companyInfo.heroTitleAfter : 'inside.',
+    heroTitle: isAr ? arabicContent.companyInfo.heroTitle : companyInfo.heroTitle,
     heroSubtitle: isAr
       ? arabicContent.companyInfo.heroSubtitle
       : companyInfo.heroSubtitle,
     ctaPrimary: isAr ? arabicContent.companyInfo.ctaPrimary : 'Request a site survey',
-    ctaSecondary: isAr ? arabicContent.companyInfo.ctaSecondary : 'See what we install',
+    ctaSecondary: isAr ? arabicContent.companyInfo.ctaSecondary : 'Our services',
     navCta: isAr ? arabicContent.companyInfo.navCta : 'Contact',
     office: isAr ? arabicContent.companyInfo.office : companyInfo.office,
     licenseNote: isAr ? arabicContent.companyInfo.licenseNote : companyInfo.licenseNote,
@@ -290,11 +286,7 @@ export function App() {
                 <span className="eyebrow">{t.eyebrow}</span>
               </Reveal>
               <Reveal delay={110}>
-                <h1>
-                  {t.heroTitleBefore}{' '}
-                  <span className="hero-highlight">{t.heroTitleHighlight}</span>{' '}
-                  {t.heroTitleAfter}
-                </h1>
+                <h1>{t.heroTitle}</h1>
               </Reveal>
               <Reveal delay={180}>
                 <p className="hero-lead">{t.heroSubtitle}</p>
