@@ -1727,8 +1727,33 @@
     grid-template-columns: 1fr;
   }
 
-  .fitout-arrow {
-    display: none !important;
+  .fitout-item:nth-child(2n) .fitout-arrow,
+  .fitout-item:nth-child(4n) .fitout-arrow {
+    display: flex;
+  }
+
+  .fitout-item:last-child .fitout-arrow {
+    display: none;
+  }
+
+  .fitout-arrow,
+  [dir="rtl"] .fitout-arrow {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: -18px;
+    transform: translateX(-50%) rotate(90deg);
+    animation: arrowBounceDown 1.8s ease-in-out infinite;
+  }
+
+  @keyframes arrowBounceDown {
+    0%,
+    100% {
+      transform: translateX(-50%) translateY(0) rotate(90deg);
+    }
+    50% {
+      transform: translateX(-50%) translateY(4px) rotate(90deg);
+    }
   }
 
   .footer-inner {
