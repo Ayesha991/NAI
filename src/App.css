@@ -843,6 +843,7 @@
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 0;
   background: url('/images/supply%20and%20installation.jpg') center / cover no-repeat;
   opacity: 0.14;
   pointer-events: none;
@@ -852,6 +853,7 @@
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 0;
   background: radial-gradient(
     circle at 70% 50%,
     rgba(0, 0, 0, 0.55) 0%,
@@ -863,7 +865,7 @@
 .process-sticky {
   position: sticky;
   top: 76px;
-  z-index: 1;
+  z-index: 2;
   min-height: calc(100vh - 76px);
   display: flex;
   align-items: center;
@@ -875,6 +877,11 @@
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: center;
+}
+
+.process-left,
+.process-right {
+  min-width: 0;
 }
 
 .process-left h2 {
@@ -1499,18 +1506,44 @@
   }
 
   .process-section {
-    min-height: auto;
+    min-height: 230vh;
     margin-top: -32px;
     margin-bottom: -32px;
-    padding: 112px 0;
+    padding: 44px 0;
     clip-path: polygon(0 44px, 100% 0, 100% calc(100% - 44px), 0 100%);
   }
 
   .process-sticky {
-    position: static;
-    min-height: auto;
-    display: block;
-    padding: 0;
+    position: sticky;
+    top: 72px;
+    z-index: 2;
+    min-height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  .process-grid {
+    gap: 20px;
+  }
+
+  .process-left h2 {
+    font-size: 1.65rem;
+    margin-bottom: 16px;
+  }
+
+  .process-steps {
+    gap: 8px;
+  }
+
+  .process-step {
+    padding: 10px 12px;
+    gap: 12px;
+  }
+
+  .process-photo-card {
+    min-height: 220px;
+    aspect-ratio: 16 / 10;
   }
 
   .hero-grid,
