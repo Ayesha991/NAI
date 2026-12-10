@@ -640,6 +640,20 @@
 }
 
 /* Process / How We Work */
+.process-section {
+  min-height: 240vh;
+  padding: 0;
+}
+
+.process-sticky {
+  position: sticky;
+  top: 76px;
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  padding: 64px 0;
+}
+
 .process-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1159,6 +1173,18 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
+  .process-section {
+    min-height: auto;
+    padding: 88px 0;
+  }
+
+  .process-sticky {
+    position: static;
+    min-height: auto;
+    display: block;
+    padding: 0;
+  }
+
   .hero-grid,
   .process-grid,
   .contact-grid {

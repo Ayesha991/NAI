@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Reveal } from './components/Reveal'
 import { ServiceIcon } from './components/ServiceIcon'
 import { HeroVisual, ProjectGraphic, SectorGraphic } from './components/Visuals'
@@ -14,7 +14,11 @@ import {
   services,
   trustHighlights,
 } from './data/naiData'
-import { useActiveSection, useScrollProgress } from './hooks/useScrollEffects'
+import {
+  useActiveSection,
+  useScrollProgress,
+  useScrollStep,
+} from './hooks/useScrollEffects'
 import './App.css'
 
 const SECTION_IDS = navLinks.map((l) => l.id)
@@ -22,7 +26,11 @@ const SECTION_IDS = navLinks.map((l) => l.id)
 export function App() {
   const { progress, isScrolled } = useScrollProgress()
   const activeSection = useActiveSection(SECTION_IDS)
-  const [activeStep, setActiveStep] = useState(0)
+  const processRef = useRef<HTMLElement | null>(null)
+  const { activeStep, selectStep } = useScrollStep(
+    processRef,
+    processSteps.length,
+  )
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const [formData, setFormData] = useState({
@@ -244,40 +252,49 @@ export function App() {
           </div>
         </section>
 
-        {/* How We Work (Dark Section) */}
-        <section id="process" className="section section-dark">
-          <div className="container process-grid">
-            <div className="process-left">
-              <Reveal>
-                <span className="eyebrow">How we work</span>
-                <h2>One team from survey to handover</h2>
-              </Reveal>
+        {/* How We Work (Dark Sticky Scroll Section) */}
+        <section
+          id="process"
+          ref={processRef}
+          className="section section-dark process-section"
+        >
+          <div className="process-sticky">
+            <div className="container process-grid">
+              <div className="process-left">
+                <Reveal>
+                  <span className="eyebrow">How we work</span>
+                  <h2>One team from survey to handover</h2>
+                </Reveal>
 
-              <div className="process-steps" role="tablist" aria-label="Project delivery steps">
-                {processSteps.map((item, idx) => {
-                  const isActive = idx === activeStep
-                  return (
-                    <Reveal key={item.step} delay={idx * 80}>
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        className={`process-step${isActive ? ' is-active' : ''}`}
-                        onClick={() => setActiveStep(idx)}
-                      >
-                        <span className="step-badge">{item.step}</span>
-                        <span className="step-content">
-                          <strong>{item.title}</strong>
-                          <span>{item.description}</span>
-                        </span>
-                      </button>
-                    </Reveal>
-                  )
-                })}
+                <div
+                  className="process-steps"
+                  role="tablist"
+                  aria-label="Project delivery steps"
+                >
+                  {processSteps.map((item, idx) => {
+                    const isActive = idx === activeStep
+                    return (
+                      <Reveal key={item.step} delay={idx * 80}>
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          className={`process-step${isActive ? ' is-active' : ''}`}
+                          onClick={() => selectStep(idx)}
+                        >
+                          <span className="step-badge">{item.step}</span>
+                          <span className="step-content">
+                            <strong>{item.title}</strong>
+                            <span>{item.description}</span>
+                          </span>
+                        </button>
+                      </Reveal>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
 
-            <Reveal delay={160} variant="scale-in" className="process-right">
+              <Reveal delay={160} variant="scale-in" className="process-right">
               <div className="process-panel" key={currentStep.step}>
                 <div className="process-panel-top">
                   <span className="panel-step-label">
@@ -298,7 +315,8 @@ export function App() {
                   />
                 </div>
               </div>
-            </Reveal>
+              </Reveal>
+            </div>
           </div>
         </section>
 
