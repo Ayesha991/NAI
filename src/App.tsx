@@ -16,6 +16,7 @@ import {
 } from './data/naiData'
 import {
   useActiveSection,
+  useInViewport,
   useScrollProgress,
   useScrollStep,
 } from './hooks/useScrollEffects'
@@ -26,7 +27,9 @@ const SECTION_IDS = navLinks.map((l) => l.id)
 export function App() {
   const progressRef = useRef<HTMLDivElement | null>(null)
   const heroRef = useRef<HTMLElement | null>(null)
+  const footerRef = useRef<HTMLElement | null>(null)
   const { isScrolled } = useScrollProgress(progressRef, heroRef)
+  const isFooterVisible = useInViewport(footerRef)
   const activeSection = useActiveSection(SECTION_IDS)
   const processRef = useRef<HTMLElement | null>(null)
   const { activeStep, stepFloat, selectStep } = useScrollStep(
@@ -68,7 +71,9 @@ export function App() {
       <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
 
       {/* Floating Pill Navigation */}
-      <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
+      <header
+        className={`site-header${isScrolled ? ' is-scrolled' : ''}${isFooterVisible ? ' is-hidden' : ''}`}
+      >
         <div className="container">
           <div className="header-inner">
             <a
@@ -550,7 +555,7 @@ export function App() {
       </main>
 
       {/* Footer with NAI White logo on #000000 */}
-      <footer className="site-footer">
+      <footer ref={footerRef} className="site-footer">
         <div className="container footer-inner">
           <div className="footer-brand">
             <img

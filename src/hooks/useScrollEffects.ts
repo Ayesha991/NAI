@@ -179,3 +179,26 @@ export function useScrollStep(
 
   return { activeStep, stepFloat, selectStep }
 }
+
+export function useInViewport(ref: RefObject<HTMLElement | null>) {
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setInView(entry.isIntersecting)
+        }
+      },
+      { threshold: 0.05 },
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [ref])
+
+  return inView
+}
