@@ -614,23 +614,45 @@
   line-height: 1.45;
 }
 
-/* Services */
+/* Services - Scroll Deck Unfold */
+.services-section {
+  min-height: 260vh;
+  padding: 0;
+  overflow-x: clip;
+}
+
+.services-sticky {
+  position: sticky;
+  top: 68px;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  padding: 20px 0 28px;
+}
+
+.services-section .section-header {
+  margin-bottom: 22px;
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 16px;
 }
 
 .service-card-wrap {
+  position: relative;
   display: flex;
+  will-change: transform, opacity;
 }
 
 .service-card {
   width: 100%;
   background: var(--white);
-  border: 1px solid var(--border);
+  border: 1px solid #d5dde5;
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.06);
   border-radius: 14px;
-  padding: 28px 24px;
+  padding: 20px 20px;
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.28s ease,
@@ -691,7 +713,8 @@
 .sector-card {
   width: 100%;
   background: var(--white);
-  border: 1px solid var(--border);
+  border: 1px solid #d5dde5;
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.06);
   border-radius: 14px;
   overflow: hidden;
   display: flex;
@@ -1063,7 +1086,8 @@
 
 .project-card {
   background: var(--white);
-  border: 1px solid var(--border);
+  border: 1px solid #d5dde5;
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.06);
   border-radius: 14px;
   overflow: hidden;
   transition:
@@ -1457,6 +1481,23 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
+  .services-section {
+    min-height: auto;
+    padding: 88px 0;
+  }
+
+  .services-sticky {
+    position: static;
+    min-height: auto;
+    display: block;
+    padding: 0;
+  }
+
+  .service-card-wrap {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
   .process-section {
     min-height: auto;
     margin-top: -32px;

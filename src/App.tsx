@@ -18,6 +18,7 @@ import {
   useActiveSection,
   useInViewport,
   useScrollProgress,
+  useScrollRange,
   useScrollStep,
 } from './hooks/useScrollEffects'
 import './App.css'
@@ -27,8 +28,10 @@ const SECTION_IDS = navLinks.map((l) => l.id)
 export function App() {
   const progressRef = useRef<HTMLDivElement | null>(null)
   const heroRef = useRef<HTMLElement | null>(null)
+  const servicesRef = useRef<HTMLElement | null>(null)
   const footerRef = useRef<HTMLElement | null>(null)
   const { isScrolled } = useScrollProgress(progressRef, heroRef)
+  const servicesProgress = useScrollRange(servicesRef)
   const isFooterVisible = useInViewport(footerRef)
   const activeSection = useActiveSection(SECTION_IDS)
   const processRef = useRef<HTMLElement | null>(null)
@@ -224,28 +227,59 @@ export function App() {
           </div>
         </section>
 
-        {/* What We Do / Services */}
-        <section id="services" className="section section-light">
-          <div className="container">
-            <Reveal>
-              <div className="section-header">
-                <span className="eyebrow">What we do</span>
-                <h2>HVAC services, from design to installation</h2>
-              </div>
-            </Reveal>
+        {/* What We Do / Services (Deck Unfold on Scroll) */}
+        <section
+          id="services"
+          ref={servicesRef}
+          className="section section-light services-section"
+        >
+          <div className="services-sticky">
+            <div className="container">
+              <Reveal>
+                <div className="section-header">
+                  <span className="eyebrow">What we do</span>
+                  <h2>HVAC services, from design to installation</h2>
+                </div>
+              </Reveal>
 
-            <div className="services-grid">
-              {services.map((service, idx) => (
-                <Reveal key={service.id} delay={(idx % 3) * 80} className="service-card-wrap">
-                  <article className="service-card">
-                    <div className="service-icon">
-                      <ServiceIcon type={service.icon} />
+              <div className="services-grid">
+                {services.map((service, idx) => {
+                  const col = idx % 3
+                  const row = Math.floor(idx / 3)
+                  const start = idx * 0.08
+                  const rawT = Math.min(
+                    1,
+                    Math.max(0, (servicesProgress - start) / 0.36),
+                  )
+                  const eased = 1 - Math.pow(1 - rawT, 3)
+                  const tx = -col * 105 * (1 - eased)
+                  const ty = -row * 108 * (1 - eased)
+                  const scale = idx === 0 ? 1 : 0.94 + 0.06 * eased
+                  const rot =
+                    idx === 0 ? 0 : (idx % 2 === 0 ? 2 : -2) * (1 - eased)
+                  const opacity = idx === 0 ? 1 : rawT === 0 ? 0 : Math.min(1, rawT * 2.2)
+
+                  return (
+                    <div
+                      key={service.id}
+                      className="service-card-wrap"
+                      style={{
+                        zIndex: services.length - idx,
+                        opacity,
+                        transform: `translate3d(${tx}%, ${ty}%, 0) scale(${scale}) rotate(${rot}deg)`,
+                      }}
+                    >
+                      <article className="service-card">
+                        <div className="service-icon">
+                          <ServiceIcon type={service.icon} />
+                        </div>
+                        <h3>{service.title}</h3>
+                        <p>{service.description}</p>
+                      </article>
                     </div>
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
-                  </article>
-                </Reveal>
-              ))}
+                  )
+                })}
+              </div>
             </div>
           </div>
         </section>

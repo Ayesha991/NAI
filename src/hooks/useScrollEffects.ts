@@ -202,3 +202,46 @@ export function useInViewport(ref: RefObject<HTMLElement | null>) {
 
   return inView
 }
+
+export function useScrollRange(sectionRef: RefObject<HTMLElement | null>) {
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    let rafId = 0
+
+    const update = () => {
+      const el = sectionRef.current
+      if (el) {
+        const scrollable = el.offsetHeight - window.innerHeight
+        if (scrollable > 80) {
+          const rect = el.getBoundingClientRect()
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            const raw = -rect.top / scrollable
+            const clamped = Math.min(1, Math.max(0, raw))
+            setProgress((prev) => (Math.abs(prev - clamped) < 0.003 ? prev : clamped))
+          }
+        } else {
+          setProgress(1)
+        }
+      }
+      rafId = 0
+    }
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(update)
+      }
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
+  }, [sectionRef])
+
+  return progress
+}
