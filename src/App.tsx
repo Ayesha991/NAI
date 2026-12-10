@@ -315,26 +315,32 @@ export function App() {
               </div>
 
               <Reveal delay={160} variant="scale-in" className="process-right">
-              <div className="process-panel" key={currentStep.step}>
-                <div className="process-panel-top">
-                  <span className="panel-step-label">
-                    Phase 0{currentStep.step} / 04
-                  </span>
-                  <span className="panel-status">Active Stage</span>
-                </div>
-                <h3>{currentStep.title}</h3>
-                <p className="panel-detail">{currentStep.detail}</p>
-                <div className="panel-deliverable">
-                  <span className="deliverable-label">Key deliverable</span>
-                  <strong>{currentStep.deliverable}</strong>
-                </div>
-                <div className="panel-progress-track" aria-hidden="true">
-                  <div
-                    className="panel-progress-fill"
-                    style={{ width: `${((activeStep + 1) / processSteps.length) * 100}%` }}
+                <div className="process-photo-card" key={currentStep.step}>
+                  <img
+                    src={encodeURI(currentStep.image)}
+                    alt={currentStep.title}
+                    className="process-photo-img"
                   />
+                  <div className="process-photo-overlay" aria-hidden="true" />
+                  <div className="process-photo-caption">
+                    <div className="process-panel-top">
+                      <span className="panel-step-label">
+                        Phase 0{currentStep.step} / 04
+                      </span>
+                      <span className="panel-status">Active Stage</span>
+                    </div>
+                    <h3>{currentStep.title}</h3>
+                    <p>{currentStep.deliverable}</p>
+                    <div className="panel-progress-track" aria-hidden="true">
+                      <div
+                        className="panel-progress-fill"
+                        style={{
+                          width: `${((activeStep + 1) / processSteps.length) * 100}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
               </Reveal>
             </div>
           </div>
@@ -354,7 +360,11 @@ export function App() {
               {selectedProjects.map((project, idx) => (
                 <Reveal key={project.id} delay={idx * 90} className="project-card-wrap">
                   <article className="project-card">
-                    <ProjectGraphic category={project.category} />
+                    <ProjectGraphic
+                      category={project.category}
+                      image={encodeURI(project.image)}
+                      name={project.name}
+                    />
                     <div className="project-body">
                       <h3>{project.name}</h3>
                       <p>

@@ -356,6 +356,31 @@
   overflow: hidden;
 }
 
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: -40px 0;
+  background: url('/images/hero.jpg') center / cover no-repeat;
+  opacity: 0.45;
+  transform: translateY(calc(var(--scroll-y) * 0.12)) scale(1.04);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.68) 55%,
+    rgba(0, 0, 0, 0.84) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
 .hero-ambient-glow {
   position: absolute;
   top: -120px;
@@ -624,13 +649,36 @@
 
 .sector-media {
   position: relative;
-  height: 148px;
+  height: 160px;
   background: #f4f7f5;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   border-bottom: 1px solid #e9eeeb;
+}
+
+.sector-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sector-card:hover .sector-photo {
+  transform: scale(1.07);
+}
+
+.sector-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.48) 0%,
+    rgba(0, 191, 99, 0.12) 100%
+  );
 }
 
 .sector-media-grid {
@@ -690,13 +738,37 @@
 
 /* Process / How We Work */
 .process-section {
+  position: relative;
   min-height: 240vh;
   padding: 0;
+  overflow-x: clip;
+}
+
+.process-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/images/supply%20and%20installation.jpg') center / cover no-repeat fixed;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.process-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 70% 50%,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.94) 75%
+  );
+  pointer-events: none;
 }
 
 .process-sticky {
   position: sticky;
   top: 76px;
+  z-index: 1;
   min-height: calc(100vh - 76px);
   display: flex;
   align-items: center;
@@ -779,6 +851,70 @@
 .step-content span {
   font-size: 0.88rem;
   color: rgba(255, 255, 255, 0.7);
+}
+
+.process-photo-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface-dark-2);
+  aspect-ratio: 4 / 3;
+  min-height: 380px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+  animation: panelFade 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: photoZoom 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes photoZoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.process-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+.process-photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px;
+  z-index: 1;
+}
+
+.process-photo-caption h3 {
+  font-size: 1.5rem;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.process-photo-caption p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+  margin-bottom: 16px;
 }
 
 .process-panel {
@@ -899,12 +1035,37 @@
 
 .project-media {
   position: relative;
-  height: 185px;
+  height: 210px;
   background: #f4f7f5;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   border-bottom: 1px solid #e9eeeb;
+}
+
+.project-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-photo {
+  transform: scale(1.06);
+}
+
+.project-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  pointer-events: none;
 }
 
 .project-media-pattern {
@@ -1033,7 +1194,36 @@
 }
 
 /* Contact / Get a Quote */
+.contact-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/images/commercial%20building.jpg') center / cover no-repeat;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.contact-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.78) 50%,
+    rgba(0, 0, 0, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
 .contact-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 48px;

@@ -92,11 +92,27 @@ export function HeroVisual() {
   )
 }
 
+const SECTOR_PHOTOS: Record<SectorItem['id'], string> = {
+  'high-rise': '/images/High-rise towers.jpg',
+  villas: '/images/Villas.jpg',
+  'data-centers': '/images/Data centers.jpg',
+  commercial: '/images/commercial building.jpg',
+}
+
 export function SectorGraphic({ id }: { id: SectorItem['id'] }) {
+  const photo = SECTOR_PHOTOS[id]
+
   return (
-    <div className="sector-media" aria-hidden="true">
-      <div className="sector-media-grid" />
-      {id === 'high-rise' && (
+    <div className={`sector-media${photo ? ' has-photo' : ''}`} aria-hidden="true">
+      {photo ? (
+        <>
+          <img src={encodeURI(photo)} alt="" className="sector-photo" loading="lazy" />
+          <div className="sector-photo-overlay" />
+        </>
+      ) : (
+        <div className="sector-media-grid" />
+      )}
+      {id === 'high-rise' && !photo && (
         <svg viewBox="0 0 220 140" fill="none" className="sector-svg">
           <rect x="44" y="24" width="52" height="102" rx="4" stroke="#000" strokeOpacity="0.22" strokeWidth="1.75" fill="#fff" />
           <rect x="108" y="44" width="68" height="82" rx="4" stroke="#00BF63" strokeWidth="1.75" fill="#fff" />
@@ -114,7 +130,7 @@ export function SectorGraphic({ id }: { id: SectorItem['id'] }) {
           <path d="M24 122 H196" stroke="#000" strokeOpacity="0.25" strokeWidth="2" strokeLinecap="round" />
         </svg>
       )}
-      {id === 'data-centers' && (
+      {!photo && id === 'data-centers' && (
         <svg viewBox="0 0 220 140" fill="none" className="sector-svg">
           <rect x="44" y="26" width="56" height="92" rx="6" fill="#fff" stroke="#000" strokeOpacity="0.22" strokeWidth="1.75" />
           <rect x="120" y="26" width="56" height="92" rx="6" fill="#fff" stroke="#00BF63" strokeWidth="1.75" />
@@ -126,7 +142,7 @@ export function SectorGraphic({ id }: { id: SectorItem['id'] }) {
           <path d="M100 72 H120" stroke="#00BF63" strokeWidth="2" strokeDasharray="3 3" />
         </svg>
       )}
-      {id === 'commercial' && (
+      {!photo && id === 'commercial' && (
         <svg viewBox="0 0 220 140" fill="none" className="sector-svg">
           <rect x="34" y="42" width="152" height="80" rx="6" fill="#fff" stroke="#000" strokeOpacity="0.22" strokeWidth="1.75" />
           <path d="M34 64 H186" stroke="#00BF63" strokeWidth="1.75" />
@@ -140,19 +156,20 @@ export function SectorGraphic({ id }: { id: SectorItem['id'] }) {
   )
 }
 
-export function ProjectGraphic({ category }: { category: string }) {
+export function ProjectGraphic({
+  category,
+  image,
+  name,
+}: {
+  category: string
+  image: string
+  name: string
+}) {
   return (
-    <div className="project-media" aria-hidden="true">
-      <div className="project-media-pattern" />
+    <div className="project-media">
+      <img src={image} alt={name} className="project-photo" loading="lazy" />
+      <div className="project-photo-overlay" aria-hidden="true" />
       <span className="project-category-pill">{category}</span>
-      <svg viewBox="0 0 280 140" fill="none" className="project-svg">
-        <path d="M24 108 H256" stroke="#000" strokeOpacity="0.16" strokeWidth="1.5" />
-        <rect x="44" y="38" width="76" height="70" rx="6" fill="#fff" stroke="#000" strokeOpacity="0.2" strokeWidth="1.5" />
-        <rect x="140" y="54" width="96" height="54" rx="6" fill="#fff" stroke="#00BF63" strokeWidth="1.75" />
-        <path d="M120 74 H140" stroke="#00BF63" strokeWidth="2" strokeDasharray="4 3" />
-        <circle cx="82" cy="73" r="14" stroke="#00BF63" strokeWidth="1.5" />
-        <path d="M158 74 H218 M158 88 H200" stroke="#000" strokeOpacity="0.22" strokeWidth="2" strokeLinecap="round" />
-      </svg>
     </div>
   )
 }

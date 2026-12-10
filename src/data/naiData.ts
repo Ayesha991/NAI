@@ -24,6 +24,7 @@ export interface ProcessStep {
   description: string
   detail: string
   deliverable: string
+  image: string
 }
 
 export interface ProjectItem {
@@ -32,6 +33,7 @@ export interface ProjectItem {
   location: string
   scope: string
   category: string
+  image: string
 }
 
 export const companyInfo = {
@@ -180,6 +182,7 @@ export const processSteps: ProcessStep[] = [
     detail:
       'On-site thermal assessment, riser & plantroom inspection, and existing MEP verification before any equipment is specified.',
     deliverable: 'Cooling load & site survey report',
+    image: '/images/site survey.jpg',
   },
   {
     step: 2,
@@ -188,6 +191,7 @@ export const processSteps: ProcessStep[] = [
     detail:
       'Shop drawings, duct routing, chilled-water pipe sizing, and equipment selection matched to Dubai municipality and ASHRAE standards.',
     deliverable: 'Approved shop drawings & submittals',
+    image: '/images/design.jpg',
   },
   {
     step: 3,
@@ -196,6 +200,7 @@ export const processSteps: ProcessStep[] = [
     detail:
       'Coordinated fabrication and site installation of chillers, VRF, GI ductwork, insulation, dampers, and controls by our in-house crew.',
     deliverable: 'Installed & pressure-tested systems',
+    image: '/images/supply and installation.jpg',
   },
   {
     step: 4,
@@ -204,6 +209,7 @@ export const processSteps: ProcessStep[] = [
     detail:
       'Duct leakage testing, hydronic water & air balancing (TAB), start-up verification, and complete O&M handover documentation.',
     deliverable: 'TAB & commissioning handover file',
+    image: '/images/testing.jpg',
   },
 ]
 
@@ -214,6 +220,7 @@ export const selectedProjects: ProjectItem[] = [
     location: 'Dubai',
     scope: 'VRF installation',
     category: 'VRF / VRV',
+    image: '/images/VRF air conditioning installation project.jpg',
   },
   {
     id: 'proj-2',
@@ -221,13 +228,15 @@ export const selectedProjects: ProjectItem[] = [
     location: 'Dubai',
     scope: 'Chiller replacement',
     category: 'Chilled Water',
+    image: '/images/Industrial chiller installation project.jpg',
   },
   {
     id: 'proj-3',
-    name: 'Private Residence Villa',
+    name: 'Commercial Ductwork & HVAC',
     location: 'UAE',
-    scope: 'Villa ducted AC',
-    category: 'Ducted AC',
+    scope: 'Ductwork fabrication & installation',
+    category: 'Ductwork',
+    image: '/images/Commercial HVAC ductwork installation.jpg',
   },
 ]
 
