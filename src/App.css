@@ -314,13 +314,23 @@
 
 /* Shared Eyebrow & Section */
 .eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--green);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 1.5px;
+  background: var(--green);
+  opacity: 0.85;
 }
 
 .section {
@@ -358,7 +368,8 @@
 }
 
 .section-header h2 {
-  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  letter-spacing: -0.03em;
 }
 
 /* Hero */
@@ -417,15 +428,44 @@
 
 .hero-copy h1 {
   color: var(--white);
-  font-size: clamp(2.25rem, 4.4vw, 3.55rem);
-  line-height: 1.08;
+  font-size: clamp(2.45rem, 4.8vw, 3.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   margin-bottom: 20px;
 }
 
+.hero-highlight {
+  color: var(--green);
+  font-style: italic;
+  position: relative;
+  display: inline-block;
+}
+
+.hero-highlight::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--green), rgba(0, 191, 99, 0.25));
+}
+
+.btn-arrow-icon {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-arrow:hover .btn-arrow-icon {
+  transform: translateX(4px);
+}
+
 .hero-lead {
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 1.08rem;
-  max-width: 540px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.06rem;
+  line-height: 1.65;
+  max-width: 520px;
   margin-bottom: 32px;
 }
 

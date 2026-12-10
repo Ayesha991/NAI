@@ -14,8 +14,6 @@ export interface SectorItem {
   id: string
   title: string
   description: string
-  tag: string
-  metric: string
 }
 
 export interface ProcessStep {
@@ -40,9 +38,9 @@ export const companyInfo = {
   shortName: 'NAI',
   fullName: 'Nukhbat Al Itqan Technical Works',
   eyebrow: 'HVAC contractor · Licensed in Dubai',
-  heroTitle: 'Air-conditioning installed right, for towers, villas and data centers.',
+  heroTitle: '48°C outside. Effortlessly cool inside.',
   heroSubtitle:
-    'We supply, install and replace chilled-water systems, ductwork, VRF and ducted AC across the UAE, from first survey to handover.',
+    'Chilled-water systems, GI ductwork, VRF and ducted AC across the UAE — built for towers, villas and data centers, from first survey to handover.',
   phone: '+971 50 996 6893',
   phoneHref: 'tel:+971509966893',
   whatsappHref: 'https://wa.me/971509966893',
@@ -145,32 +143,24 @@ export const sectors: SectorItem[] = [
     title: 'High-rise towers',
     description:
       'Chilled-water systems with chillers, AHUs and FCUs, complete ductwork, riser work and floor-by-floor installation.',
-    tag: 'Towers & Risers',
-    metric: 'Chillers · AHUs · FCUs',
   },
   {
     id: 'villas',
     title: 'Villas',
     description:
       'Ducted AC with full ductwork, split and VRF systems sized room by room, with hidden ducts and pipework.',
-    tag: 'Residential',
-    metric: 'VRF · Concealed Ducted',
   },
   {
     id: 'data-centers',
     title: 'Data centers',
     description:
       'Precision cooling with redundancy for server rooms and data halls, where uptime comes first.',
-    tag: 'Mission Critical',
-    metric: 'N+1 · Close Control',
   },
   {
     id: 'commercial',
     title: 'Commercial and hotels',
     description:
       'Chilled-water and ductwork installation for offices, malls, schools, hotels and other large projects.',
-    tag: 'Hospitality & Retail',
-    metric: 'Full MEP & Airflow',
   },
 ]
 
@@ -216,25 +206,25 @@ export const processSteps: ProcessStep[] = [
 export const selectedProjects: ProjectItem[] = [
   {
     id: 'proj-1',
-    name: 'Mixed-Use Commercial Tower',
+    name: 'Al Wasl Office Building',
     location: 'Dubai',
-    scope: 'VRF installation',
+    scope: 'Full VRF system supply & installation',
     category: 'VRF / VRV',
     image: '/images/VRF air conditioning installation project.jpg',
   },
   {
     id: 'proj-2',
-    name: 'Rooftop Plant Retrofit',
+    name: 'Business Bay Chiller Plant',
     location: 'Dubai',
-    scope: 'Chiller replacement',
+    scope: 'Chiller replacement & chilled-water pipework',
     category: 'Chilled Water',
     image: '/images/Industrial chiller installation project.jpg',
   },
   {
     id: 'proj-3',
-    name: 'Commercial Ductwork & HVAC',
-    location: 'UAE',
-    scope: 'Ductwork fabrication & installation',
+    name: 'Jebel Ali Commercial Facility',
+    location: 'Dubai',
+    scope: 'GI ductwork fabrication & installation',
     category: 'Ductwork',
     image: '/images/Commercial HVAC ductwork installation.jpg',
   },

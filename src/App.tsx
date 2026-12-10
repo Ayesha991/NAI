@@ -175,7 +175,11 @@ export function App() {
                 <span className="eyebrow">{companyInfo.eyebrow}</span>
               </Reveal>
               <Reveal delay={110}>
-                <h1>{companyInfo.heroTitle}</h1>
+                <h1>
+                  48°C outside.{' '}
+                  <span className="hero-highlight">Effortlessly cool</span>{' '}
+                  inside.
+                </h1>
               </Reveal>
               <Reveal delay={180}>
                 <p className="hero-lead">{companyInfo.heroSubtitle}</p>
@@ -184,17 +188,18 @@ export function App() {
                 <div className="hero-actions">
                   <button
                     type="button"
-                    className="btn btn-primary btn-lg"
+                    className="btn btn-primary btn-lg btn-arrow"
                     onClick={() => scrollToSection('contact')}
                   >
                     Request a site survey
+                    <span className="btn-arrow-icon" aria-hidden="true">→</span>
                   </button>
                   <button
                     type="button"
                     className="btn btn-outline-light btn-lg"
                     onClick={() => scrollToSection('services')}
                   >
-                    Our services
+                    See what we install
                   </button>
                 </div>
               </Reveal>
@@ -261,10 +266,8 @@ export function App() {
                   <article className="sector-card">
                     <SectorGraphic id={sector.id} />
                     <div className="sector-body">
-                      <span className="sector-tag">{sector.tag}</span>
                       <h3>{sector.title}</h3>
                       <p>{sector.description}</p>
-                      <div className="sector-metric">{sector.metric}</div>
                     </div>
                   </article>
                 </Reveal>
@@ -452,11 +455,11 @@ export function App() {
                 {submitted ? (
                   <div className="quote-success" role="status">
                     <div className="success-badge">✓</div>
-                    <h3>Site survey request received</h3>
+                    <h3>Request received</h3>
                     <p>
-                      Thank you, <strong>{formData.name}</strong>. Our engineering team
-                      will contact you at <strong>{formData.phone}</strong> shortly to
-                      schedule your site survey.
+                      Thanks, <strong>{formData.name}</strong>. We have your details and
+                      will call you on <strong>{formData.phone}</strong> to arrange the
+                      site survey.
                     </p>
                     <button
                       type="button"
@@ -535,7 +538,7 @@ export function App() {
                       <textarea
                         id="quote-message"
                         rows={4}
-                        placeholder="Building location, scope (chilled water, VRF, ductwork), timeline..."
+                        placeholder="Location, building type, and scope (chilled water, VRF, ductwork)"
                         value={formData.message}
                         onChange={(e) =>
                           setFormData((prev) => ({ ...prev, message: e.target.value }))
