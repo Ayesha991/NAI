@@ -375,9 +375,12 @@
 /* Hero */
 .hero-section {
   position: relative;
+  z-index: 2;
   background: var(--black);
   color: var(--white);
-  padding: 132px 0 96px;
+  padding: 132px 0 132px;
+  margin-bottom: -64px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), 0 100%);
   overflow: hidden;
 }
 
@@ -571,9 +574,11 @@
 
 /* Trust Strip */
 .trust-strip {
+  position: relative;
+  z-index: 1;
   background: var(--green-soft);
   border-bottom: 1px solid rgba(0, 191, 99, 0.18);
-  padding: 28px 0;
+  padding: 92px 0 32px;
 }
 
 .trust-grid {
@@ -1504,7 +1509,13 @@
   }
 
   .hero-section {
-    padding: 112px 0 68px;
+    padding: 112px 0 96px;
+    margin-bottom: -40px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%);
+  }
+
+  .trust-strip {
+    padding: 68px 0 28px;
   }
 
   .services-grid,
