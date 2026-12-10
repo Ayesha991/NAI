@@ -242,16 +242,28 @@ export function App() {
                   {link.label}
                 </a>
               ))}
-              <button
-                type="button"
-                className="mobile-lang-btn"
-                onClick={() => {
-                  setLang(isAr ? 'en' : 'ar')
-                  setMobileMenuOpen(false)
-                }}
-              >
-                {isAr ? 'English' : 'العربية'}
-              </button>
+              <div className="mobile-lang-switch" role="group" aria-label="Language">
+                <button
+                  type="button"
+                  className={`mobile-lang-option${!isAr ? ' is-active' : ''}`}
+                  onClick={() => {
+                    setLang('en')
+                    setMobileMenuOpen(false)
+                  }}
+                >
+                  English
+                </button>
+                <button
+                  type="button"
+                  className={`mobile-lang-option${isAr ? ' is-active' : ''}`}
+                  onClick={() => {
+                    setLang('ar')
+                    setMobileMenuOpen(false)
+                  }}
+                >
+                  العربية
+                </button>
+              </div>
               <a
                 href="#contact"
                 className="btn btn-primary mobile-call-btn"
