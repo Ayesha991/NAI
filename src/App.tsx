@@ -24,7 +24,9 @@ import './App.css'
 const SECTION_IDS = navLinks.map((l) => l.id)
 
 export function App() {
-  const { progress, isScrolled } = useScrollProgress()
+  const progressRef = useRef<HTMLDivElement | null>(null)
+  const heroRef = useRef<HTMLElement | null>(null)
+  const { isScrolled } = useScrollProgress(progressRef, heroRef)
   const activeSection = useActiveSection(SECTION_IDS)
   const processRef = useRef<HTMLElement | null>(null)
   const { activeStep, stepFloat, selectStep } = useScrollStep(
@@ -63,11 +65,7 @@ export function App() {
   return (
     <div className="nai-app">
       {/* Scroll progress bar */}
-      <div
-        className="scroll-progress"
-        style={{ transform: `scaleX(${progress})` }}
-        aria-hidden="true"
-      />
+      <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
 
       {/* Floating Pill Navigation */}
       <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
@@ -164,7 +162,7 @@ export function App() {
 
       <main id="top">
         {/* Hero Section */}
-        <section className="hero-section">
+        <section ref={heroRef} className="hero-section">
           <div className="hero-ambient-glow" aria-hidden="true" />
           <div className="container hero-grid">
             <div className="hero-copy">
@@ -325,7 +323,6 @@ export function App() {
                     )
                     const translateY = (1 - enterProgress) * 100
                     const scale = 1 - coverProgress * 0.04
-                    const dim = 1 - coverProgress * 0.28
 
                     return (
                       <div
@@ -334,7 +331,6 @@ export function App() {
                         style={{
                           zIndex: idx + 1,
                           transform: `translate3d(0, ${translateY}%, 0) scale(${scale})`,
-                          filter: `brightness(${dim})`,
                         }}
                       >
                         <img

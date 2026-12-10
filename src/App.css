@@ -19,7 +19,9 @@
   right: 0;
   height: 3px;
   background: var(--green);
+  transform: scaleX(0);
   transform-origin: left center;
+  will-change: transform;
   z-index: 100;
   pointer-events: none;
 }
@@ -30,7 +32,6 @@
   transition:
     opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 .reveal--fade-up {
@@ -362,7 +363,7 @@
   inset: -40px 0;
   background: url('/images/hero.jpg') center / cover no-repeat;
   opacity: 0.45;
-  transform: translateY(calc(var(--scroll-y) * 0.12)) scale(1.04);
+  transform: translateY(calc(var(--hero-y, 0px) * 0.12)) scale(1.04);
   pointer-events: none;
   z-index: 0;
 }
@@ -388,7 +389,7 @@
   width: 520px;
   height: 520px;
   background: radial-gradient(circle, rgba(0, 191, 99, 0.18) 0%, rgba(0, 191, 99, 0) 70%);
-  transform: translateY(calc(var(--scroll-y) * 0.15));
+  transform: translateY(calc(var(--hero-y, 0px) * 0.15));
   pointer-events: none;
 }
 
@@ -422,7 +423,7 @@
 }
 
 .hero-visual-wrap {
-  transform: translateY(calc(var(--scroll-y) * -0.04));
+  transform: translateY(calc(var(--hero-y, 0px) * -0.04));
 }
 
 .hero-blueprint-card {
@@ -756,7 +757,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/images/supply%20and%20installation.jpg') center / cover no-repeat fixed;
+  background: url('/images/supply%20and%20installation.jpg') center / cover no-repeat;
   opacity: 0.14;
   pointer-events: none;
 }
@@ -878,7 +879,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  will-change: transform, filter;
+  will-change: transform;
   transform-origin: center top;
   box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
 }

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 
-export function useScrollProgress() {
-  const [progress, setProgress] = useState(0)
+export function useScrollProgress(
+  progressRef: RefObject<HTMLElement | null>,
+  heroRef: RefObject<HTMLElement | null>,
+) {
   const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
@@ -13,10 +15,19 @@ export function useScrollProgress() {
         document.documentElement.scrollHeight - window.innerHeight
       const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0
 
-      setProgress(pct)
-      setIsScrolled(scrollY > 24)
-      document.documentElement.style.setProperty('--scroll-y', `${scrollY}px`)
-      document.documentElement.style.setProperty('--scroll-pct', `${pct}`)
+      setIsScrolled((prev) => {
+        const next = scrollY > 24
+        return prev === next ? prev : next
+      })
+
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${pct})`
+      }
+
+      if (heroRef.current && scrollY <= window.innerHeight * 1.2) {
+        heroRef.current.style.setProperty('--hero-y', `${scrollY}px`)
+      }
+
       rafId = 0
     }
 
@@ -34,9 +45,9 @@ export function useScrollProgress() {
       window.removeEventListener('resize', onScroll)
       if (rafId) window.cancelAnimationFrame(rafId)
     }
-  }, [])
+  }, [progressRef, heroRef])
 
-  return { progress, isScrolled }
+  return { isScrolled }
 }
 
 export function useActiveSection(sectionIds: readonly string[]) {
@@ -118,13 +129,15 @@ export function useScrollStep(
     const updateStep = () => {
       const el = sectionRef.current
       if (el) {
-        const scrollable = el.offsetHeight - window.innerHeight
-        if (scrollable > 80) {
-          const rect = el.getBoundingClientRect()
-          const raw = -rect.top / scrollable
-          const clamped = Math.min(1, Math.max(0, raw))
-          const next = clamped * (totalSteps - 1)
-          setStepFloat((prev) => (Math.abs(prev - next) < 0.002 ? prev : next))
+        const rect = el.getBoundingClientRect()
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          const scrollable = el.offsetHeight - window.innerHeight
+          if (scrollable > 80) {
+            const raw = -rect.top / scrollable
+            const clamped = Math.min(1, Math.max(0, raw))
+            const next = clamped * (totalSteps - 1)
+            setStepFloat((prev) => (Math.abs(prev - next) < 0.002 ? prev : next))
+          }
         }
       }
       rafId = 0
