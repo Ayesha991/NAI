@@ -71,75 +71,95 @@ export function App() {
         aria-hidden="true"
       />
 
-      {/* Sticky Navigation */}
+      {/* Floating Pill Navigation */}
       <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
-        <div className="container header-inner">
-          <a
-            href="#top"
-            className="brand-logo"
-            onClick={(e) => {
-              e.preventDefault()
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-              setMobileMenuOpen(false)
-            }}
-            aria-label={companyInfo.fullName}
-          >
-            <img src="/NAI Logo.png" alt="NAI - Nukhbat Al Itqan Technical Works" />
-          </a>
-
-          <nav aria-label="Primary navigation" className="nav-desktop">
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className={`nav-link${activeSection === link.id ? ' is-active' : ''}`}
-                onClick={(e) => {
-                  e.preventDefault()
-                  scrollToSection(link.id)
-                }}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="header-actions">
-            <a href={companyInfo.phoneHref} className="btn btn-primary btn-call">
-              Call {companyInfo.phone}
-            </a>
-            <button
-              type="button"
-              className="menu-toggle"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
+        <div className="container">
+          <div className="header-inner">
+            <a
+              href="#top"
+              className="brand-logo"
+              onClick={(e) => {
+                e.preventDefault()
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+                setMobileMenuOpen(false)
+              }}
+              aria-label={companyInfo.fullName}
             >
-              <span />
-              <span />
-              <span />
-            </button>
-          </div>
-        </div>
+              <img src="/NAI White.png" alt="NAI - Nukhbat Al Itqan Technical Works" />
+              <span className="brand-divider" aria-hidden="true" />
+              <span className="brand-role">HVAC CONTRACTOR</span>
+            </a>
 
-        {/* Mobile menu */}
-        <div className={`mobile-drawer${mobileMenuOpen ? ' is-open' : ''}`}>
-          <div className="container mobile-drawer-inner">
-            {navLinks.map((link) => (
+            <nav aria-label="Primary navigation" className="nav-desktop">
+              {navLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className={`nav-link${activeSection === link.id ? ' is-active' : ''}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToSection(link.id)
+                  }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="header-actions">
               <a
-                key={link.id}
-                href={`#${link.id}`}
-                className="mobile-nav-link"
+                href="#contact"
+                className="btn btn-primary btn-call"
                 onClick={(e) => {
                   e.preventDefault()
-                  scrollToSection(link.id)
+                  scrollToSection('contact')
                 }}
               >
-                {link.label}
+                <span className="cta-dot" aria-hidden="true" />
+                Contact
               </a>
-            ))}
-            <a href={companyInfo.phoneHref} className="btn btn-primary mobile-call-btn">
-              Call {companyInfo.phone}
-            </a>
+              <button
+                type="button"
+                className="menu-toggle"
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+              >
+                <span />
+                <span />
+                <span />
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile menu */}
+          <div className={`mobile-drawer${mobileMenuOpen ? ' is-open' : ''}`}>
+            <div className="mobile-drawer-inner">
+              {navLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className="mobile-nav-link"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToSection(link.id)
+                  }}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                className="btn btn-primary mobile-call-btn"
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollToSection('contact')
+                }}
+              >
+                <span className="cta-dot" aria-hidden="true" />
+                Contact
+              </a>
+            </div>
           </div>
         </div>
       </header>
