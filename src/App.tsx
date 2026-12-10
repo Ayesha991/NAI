@@ -419,18 +419,38 @@ export function App() {
               ))}
             </div>
 
-            {/* Fit-out & Equipment Brands */}
+            {/* Fit-out Trades Grid & Equipment Brands */}
             <Reveal delay={120}>
-              <div className="fitout-block">
-                <h3>Also licensed for fit-out works</h3>
-                <p className="fitout-subtitle">
-                  Supporting trades we can deliver alongside HVAC:
-                </p>
-                <div className="trade-pills">
-                  {fitOutTrades.map((trade) => (
-                    <span key={trade} className="trade-pill">
-                      {trade}
-                    </span>
+              <div className="fitout-panel">
+                <div className="fitout-panel-head">
+                  <div>
+                    <span className="eyebrow">Licensed Fit-Out</span>
+                    <h3>Also licensed for fit-out works</h3>
+                    <p className="fitout-subtitle">
+                      Supporting trades we can deliver alongside HVAC:
+                    </p>
+                  </div>
+                </div>
+
+                <div className="fitout-grid">
+                  {fitOutTrades.map((trade, idx) => (
+                    <div key={trade} className="fitout-item">
+                      <span className="fitout-num">0{idx + 1}</span>
+                      <span className="fitout-name">{trade}</span>
+                      {idx < fitOutTrades.length - 1 && (
+                        <span className="fitout-arrow" aria-hidden="true">
+                          <svg viewBox="0 0 24 12" fill="none">
+                            <path
+                              d="M0 6H21M21 6L16.5 1.5M21 6L16.5 10.5"
+                              stroke="currentColor"
+                              strokeWidth="1.75"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </span>
+                      )}
+                    </div>
                   ))}
                 </div>
               </div>
