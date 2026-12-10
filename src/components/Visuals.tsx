@@ -77,16 +77,6 @@ export function HeroVisual() {
           <circle cx="48" cy="245" r="6" fill="#00BF63" />
           <path d="M64 245 H98" stroke="rgba(255,255,255,0.45)" strokeWidth="2" strokeLinecap="round" />
         </svg>
-
-        <div className="hero-telemetry-row">
-          <div className="telemetry-pill">
-            <span className="pulse-dot" />
-            <span>Chilled Water · VRF · GI Ducts</span>
-          </div>
-          <div className="telemetry-pill telemetry-pill--muted">
-            <span>UAE · Survey to Handover</span>
-          </div>
-        </div>
       </div>
     </div>
   )
