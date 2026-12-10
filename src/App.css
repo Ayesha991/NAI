@@ -801,9 +801,14 @@
   position: relative;
   min-height: 240vh;
   margin-top: -48px;
-  padding: 72px 0 0;
-  clip-path: polygon(0 72px, 100% 0, 100% 100%, 0 100%);
+  margin-bottom: -48px;
+  padding: 72px 0;
+  clip-path: polygon(0 72px, 100% 0, 100% calc(100% - 72px), 0 100%);
   overflow-x: clip;
+}
+
+#projects {
+  padding-top: 120px;
 }
 
 .process-section::before {
@@ -1450,8 +1455,9 @@
   .process-section {
     min-height: auto;
     margin-top: -32px;
-    padding: 112px 0 88px;
-    clip-path: polygon(0 44px, 100% 0, 100% 100%, 0 100%);
+    margin-bottom: -32px;
+    padding: 112px 0;
+    clip-path: polygon(0 44px, 100% 0, 100% calc(100% - 44px), 0 100%);
   }
 
   .process-sticky {
