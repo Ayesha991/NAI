@@ -445,28 +445,29 @@ export function App() {
                 >
                   {t.processSteps.map((item, idx) => {
                     const isActive = idx === activeStep
+                    const isRevealed = idx === 0 || stepFloat >= idx - 0.45
                     return (
-                      <Reveal key={item.step} delay={idx * 80}>
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`process-step${isActive ? ' is-active' : ''}`}
-                          onClick={() => selectStep(idx)}
-                        >
-                          <span className="step-badge">{item.step}</span>
-                          <span className="step-content">
-                            <strong>{item.title}</strong>
-                            <span>{item.description}</span>
-                          </span>
-                        </button>
-                      </Reveal>
+                      <button
+                        key={item.step}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        tabIndex={isRevealed ? 0 : -1}
+                        className={`process-step${isActive ? ' is-active' : ''}${isRevealed ? ' is-revealed' : ' is-hidden-step'}`}
+                        onClick={() => selectStep(idx)}
+                      >
+                        <span className="step-badge">{item.step}</span>
+                        <span className="step-content">
+                          <strong>{item.title}</strong>
+                          <span>{item.description}</span>
+                        </span>
+                      </button>
                     )
                   })}
                 </div>
               </div>
 
-              <Reveal delay={160} variant="scale-in" className="process-right">
+              <div className="process-right">
                 <div className="process-photo-card">
                   {t.processSteps.map((step, idx) => {
                     const enterProgress =
@@ -492,13 +493,15 @@ export function App() {
                         <img
                           src={encodeURI(step.image)}
                           alt={step.title}
+                          loading="eager"
+                          decoding="async"
                           className="process-photo-img"
                         />
                       </div>
                     )
                   })}
                 </div>
-              </Reveal>
+              </div>
             </div>
           </div>
         </section>

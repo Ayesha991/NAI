@@ -129,15 +129,13 @@ export function useScrollStep(
     const updateStep = () => {
       const el = sectionRef.current
       if (el) {
-        const rect = el.getBoundingClientRect()
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-          const scrollable = el.offsetHeight - window.innerHeight
-          if (scrollable > 80) {
-            const raw = -rect.top / scrollable
-            const clamped = Math.min(1, Math.max(0, raw))
-            const next = clamped * (totalSteps - 1)
-            setStepFloat((prev) => (Math.abs(prev - next) < 0.002 ? prev : next))
-          }
+        const scrollable = el.offsetHeight - window.innerHeight
+        if (scrollable > 80) {
+          const rect = el.getBoundingClientRect()
+          const raw = -rect.top / scrollable
+          const clamped = Math.min(1, Math.max(0, raw))
+          const next = clamped * (totalSteps - 1)
+          setStepFloat((prev) => (Math.abs(prev - next) < 0.002 ? prev : next))
         }
       }
       rafId = 0

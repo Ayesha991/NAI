@@ -870,14 +870,14 @@
   padding-bottom: 120px;
 }
 
-/* Process / How We Work */
+/* Process / How We Work - Full-Screen Sticky Scroll */
 .process-section {
   position: relative;
   isolation: isolate;
-  min-height: 240vh;
+  min-height: 320vh;
   margin-top: -48px;
   margin-bottom: -48px;
-  padding: 72px 0;
+  padding: 0;
   clip-path: polygon(0 72px, 100% 0, 100% calc(100% - 72px), 0 100%);
   overflow-x: clip;
 }
@@ -911,12 +911,13 @@
 
 .process-sticky {
   position: sticky;
-  top: 76px;
+  top: 0;
   z-index: 2;
-  min-height: calc(100vh - 76px);
+  height: 100dvh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 64px 0;
+  padding: 88px 0 36px;
 }
 
 .process-grid {
@@ -955,9 +956,21 @@
   color: var(--white);
   cursor: pointer;
   transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.22s ease,
     border-color 0.22s ease,
-    transform 0.22s ease;
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-step.is-hidden-step {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+
+.process-step.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .process-step:hover {
@@ -1031,14 +1044,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-@media (max-width: 1024px) {
-  .process-photo-layer {
-    transition:
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      filter 0.5s ease;
-  }
 }
 
 .process-panel {
@@ -1621,12 +1626,27 @@
     opacity: 1 !important;
   }
 
-  .process-section {
+  #sectors {
+    padding-bottom: 64px;
+  }
+
+  #projects {
+    padding-top: 64px;
+  }
+
+  .process-section,
+  .section.process-section {
     min-height: 280vh;
-    margin-top: -32px;
-    margin-bottom: -32px;
+    margin-top: 0;
+    margin-bottom: 0;
     padding: 0;
-    clip-path: polygon(0 44px, 100% 0, 100% calc(100% - 44px), 0 100%);
+    clip-path: none;
+  }
+
+  .process-step.is-hidden-step {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
   }
 
   .process-sticky {
@@ -1637,7 +1657,7 @@
     min-height: 100vh;
     display: flex;
     align-items: stretch;
-    padding: 84px 0 20px;
+    padding: 80px 0 20px;
   }
 
   .process-sticky > .container {
@@ -1649,6 +1669,7 @@
   .process-grid {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     height: 100%;
     gap: 14px;
   }
@@ -1677,15 +1698,17 @@
   }
 
   .process-right {
+    width: 100%;
+    align-self: stretch;
     flex: 1;
-    min-height: 200px;
+    min-height: 210px;
     display: flex;
   }
 
   .process-photo-card {
     width: 100%;
     height: 100%;
-    min-height: 200px;
+    min-height: 210px;
     max-height: none;
     aspect-ratio: auto;
   }
@@ -1734,6 +1757,10 @@
 
   .section {
     padding: 64px 0;
+  }
+
+  .section.process-section {
+    padding: 0;
   }
 
   .hero-section {
