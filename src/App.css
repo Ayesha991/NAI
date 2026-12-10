@@ -1037,6 +1037,7 @@
   will-change: transform;
   transform-origin: center top;
   box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .process-photo-img {

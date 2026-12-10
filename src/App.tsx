@@ -470,16 +470,10 @@ export function App() {
               <div className="process-right">
                 <div className="process-photo-card">
                   {t.processSteps.map((step, idx) => {
-                    const enterProgress =
-                      idx === 0
-                        ? 1
-                        : Math.min(1, Math.max(0, stepFloat - (idx - 1)))
-                    const coverProgress = Math.min(
-                      1,
-                      Math.max(0, stepFloat - idx),
-                    )
-                    const translateY = (1 - enterProgress) * 100
-                    const scale = 1 - coverProgress * 0.04
+                    const isEntered = idx <= activeStep
+                    const isCovered = idx < activeStep
+                    const translateY = isEntered ? 0 : 100
+                    const scale = isCovered ? 0.96 : 1
 
                     return (
                       <div
