@@ -93,55 +93,9 @@ export function SectorGraphic({ id }: { id: SectorItem['id'] }) {
   const photo = SECTOR_PHOTOS[id]
 
   return (
-    <div className={`sector-media${photo ? ' has-photo' : ''}`} aria-hidden="true">
-      {photo ? (
-        <>
-          <img src={encodeURI(photo)} alt="" className="sector-photo" loading="lazy" />
-          <div className="sector-photo-overlay" />
-        </>
-      ) : (
-        <div className="sector-media-grid" />
-      )}
-      {id === 'high-rise' && !photo && (
-        <svg viewBox="0 0 220 140" fill="none" className="sector-svg">
-          <rect x="44" y="24" width="52" height="102" rx="4" stroke="#000" strokeOpacity="0.22" strokeWidth="1.75" fill="#fff" />
-          <rect x="108" y="44" width="68" height="82" rx="4" stroke="#00BF63" strokeWidth="1.75" fill="#fff" />
-          <path d="M56 40 H84 M56 56 H84 M56 72 H84 M56 88 H84 M56 104 H84" stroke="#000" strokeOpacity="0.2" strokeWidth="2" strokeLinecap="round" />
-          <path d="M122 60 H162 M122 76 H162 M122 92 H162 M122 108 H162" stroke="#00BF63" strokeWidth="2" strokeLinecap="round" />
-          <path d="M24 126 H196" stroke="#000" strokeOpacity="0.25" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      )}
-      {id === 'villas' && (
-        <svg viewBox="0 0 220 140" fill="none" className="sector-svg">
-          <path d="M36 68 L110 26 L184 68" stroke="#00BF63" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="50" y="64" width="120" height="58" rx="4" fill="#fff" stroke="#000" strokeOpacity="0.22" strokeWidth="1.75" />
-          <rect x="70" y="80" width="32" height="24" rx="2" stroke="#00BF63" strokeWidth="1.5" />
-          <rect x="118" y="80" width="32" height="42" rx="2" stroke="#000" strokeOpacity="0.22" strokeWidth="1.5" />
-          <path d="M24 122 H196" stroke="#000" strokeOpacity="0.25" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      )}
-      {!photo && id === 'data-centers' && (
-        <svg viewBox="0 0 220 140" fill="none" className="sector-svg">
-          <rect x="44" y="26" width="56" height="92" rx="6" fill="#fff" stroke="#000" strokeOpacity="0.22" strokeWidth="1.75" />
-          <rect x="120" y="26" width="56" height="92" rx="6" fill="#fff" stroke="#00BF63" strokeWidth="1.75" />
-          <circle cx="58" cy="44" r="3" fill="#00BF63" />
-          <circle cx="58" cy="64" r="3" fill="#00BF63" />
-          <circle cx="58" cy="84" r="3" fill="#00BF63" />
-          <path d="M68 44 H88 M68 64 H88 M68 84 H88" stroke="#000" strokeOpacity="0.25" strokeWidth="2" strokeLinecap="round" />
-          <path d="M134 44 H162 M134 64 H162 M134 84 H162" stroke="#00BF63" strokeWidth="2" strokeLinecap="round" />
-          <path d="M100 72 H120" stroke="#00BF63" strokeWidth="2" strokeDasharray="3 3" />
-        </svg>
-      )}
-      {!photo && id === 'commercial' && (
-        <svg viewBox="0 0 220 140" fill="none" className="sector-svg">
-          <rect x="34" y="42" width="152" height="80" rx="6" fill="#fff" stroke="#000" strokeOpacity="0.22" strokeWidth="1.75" />
-          <path d="M34 64 H186" stroke="#00BF63" strokeWidth="1.75" />
-          <rect x="52" y="78" width="32" height="28" rx="3" stroke="#000" strokeOpacity="0.2" strokeWidth="1.5" />
-          <rect x="94" y="78" width="32" height="28" rx="3" stroke="#00BF63" strokeWidth="1.5" />
-          <rect x="136" y="78" width="32" height="28" rx="3" stroke="#000" strokeOpacity="0.2" strokeWidth="1.5" />
-          <path d="M22 122 H198" stroke="#000" strokeOpacity="0.25" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      )}
+    <div className="sector-media has-photo" aria-hidden="true">
+      <img src={encodeURI(photo)} alt="" className="sector-photo" loading="lazy" />
+      <div className="sector-photo-overlay" />
     </div>
   )
 }

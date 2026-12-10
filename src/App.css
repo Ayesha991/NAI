@@ -738,11 +738,17 @@
   border-top: 1px solid #f1f5f9;
 }
 
+#sectors {
+  padding-bottom: 120px;
+}
+
 /* Process / How We Work */
 .process-section {
   position: relative;
   min-height: 240vh;
-  padding: 0;
+  margin-top: -48px;
+  padding: 72px 0 0;
+  clip-path: polygon(0 72px, 100% 0, 100% 100%, 0 100%);
   overflow-x: clip;
 }
 
@@ -864,59 +870,32 @@
   aspect-ratio: 4 / 3;
   min-height: 380px;
   box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
-  animation: panelFade 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.process-photo-img {
+.process-photo-layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+  will-change: transform, filter;
+  transform-origin: center top;
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.process-photo-img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
-  animation: photoZoom 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes photoZoom {
-  from {
-    transform: scale(1.06);
+@media (max-width: 1024px) {
+  .process-photo-layer {
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.5s ease;
   }
-  to {
-    transform: scale(1);
-  }
-}
-
-.process-photo-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.12) 0%,
-    rgba(0, 0, 0, 0.45) 55%,
-    rgba(0, 0, 0, 0.92) 100%
-  );
-  pointer-events: none;
-}
-
-.process-photo-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 28px;
-  z-index: 1;
-}
-
-.process-photo-caption h3 {
-  font-size: 1.5rem;
-  color: var(--white);
-  margin-bottom: 6px;
-}
-
-.process-photo-caption p {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.92rem;
-  margin-bottom: 16px;
 }
 
 .process-panel {
@@ -1416,7 +1395,9 @@
 @media (max-width: 1024px) {
   .process-section {
     min-height: auto;
-    padding: 88px 0;
+    margin-top: -32px;
+    padding: 112px 0 88px;
+    clip-path: polygon(0 44px, 100% 0, 100% 100%, 0 100%);
   }
 
   .process-sticky {

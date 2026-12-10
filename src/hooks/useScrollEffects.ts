@@ -110,7 +110,7 @@ export function useScrollStep(
   sectionRef: RefObject<HTMLElement | null>,
   totalSteps: number,
 ) {
-  const [activeStep, setActiveStep] = useState(0)
+  const [stepFloat, setStepFloat] = useState(0)
 
   useEffect(() => {
     let rafId = 0
@@ -122,9 +122,9 @@ export function useScrollStep(
         if (scrollable > 80) {
           const rect = el.getBoundingClientRect()
           const raw = -rect.top / scrollable
-          const clamped = Math.min(0.9999, Math.max(0, raw))
-          const next = Math.floor(clamped * totalSteps)
-          setActiveStep((prev) => (prev === next ? prev : next))
+          const clamped = Math.min(1, Math.max(0, raw))
+          const next = clamped * (totalSteps - 1)
+          setStepFloat((prev) => (Math.abs(prev - next) < 0.002 ? prev : next))
         }
       }
       rafId = 0
@@ -148,18 +148,21 @@ export function useScrollStep(
 
   const selectStep = useCallback(
     (index: number) => {
-      setActiveStep(index)
+      setStepFloat(index)
       const el = sectionRef.current
       if (!el) return
       const scrollable = el.offsetHeight - window.innerHeight
       if (scrollable > 80) {
         const elTop = el.getBoundingClientRect().top + window.scrollY
-        const targetY = elTop + ((index + 0.15) / totalSteps) * scrollable
+        const targetY =
+          elTop + (index / Math.max(1, totalSteps - 1)) * scrollable
         window.scrollTo({ top: targetY, behavior: 'smooth' })
       }
     },
     [sectionRef, totalSteps],
   )
 
-  return { activeStep, selectStep }
+  const activeStep = Math.min(totalSteps - 1, Math.round(stepFloat))
+
+  return { activeStep, stepFloat, selectStep }
 }

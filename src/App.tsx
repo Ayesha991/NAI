@@ -27,7 +27,7 @@ export function App() {
   const { progress, isScrolled } = useScrollProgress()
   const activeSection = useActiveSection(SECTION_IDS)
   const processRef = useRef<HTMLElement | null>(null)
-  const { activeStep, selectStep } = useScrollStep(
+  const { activeStep, stepFloat, selectStep } = useScrollStep(
     processRef,
     processSteps.length,
   )
@@ -59,8 +59,6 @@ export function App() {
     setFormError('')
     setSubmitted(true)
   }
-
-  const currentStep = processSteps[activeStep]
 
   return (
     <div className="nai-app">
@@ -315,31 +313,38 @@ export function App() {
               </div>
 
               <Reveal delay={160} variant="scale-in" className="process-right">
-                <div className="process-photo-card" key={currentStep.step}>
-                  <img
-                    src={encodeURI(currentStep.image)}
-                    alt={currentStep.title}
-                    className="process-photo-img"
-                  />
-                  <div className="process-photo-overlay" aria-hidden="true" />
-                  <div className="process-photo-caption">
-                    <div className="process-panel-top">
-                      <span className="panel-step-label">
-                        Phase 0{currentStep.step} / 04
-                      </span>
-                      <span className="panel-status">Active Stage</span>
-                    </div>
-                    <h3>{currentStep.title}</h3>
-                    <p>{currentStep.deliverable}</p>
-                    <div className="panel-progress-track" aria-hidden="true">
+                <div className="process-photo-card">
+                  {processSteps.map((step, idx) => {
+                    const enterProgress =
+                      idx === 0
+                        ? 1
+                        : Math.min(1, Math.max(0, stepFloat - (idx - 1)))
+                    const coverProgress = Math.min(
+                      1,
+                      Math.max(0, stepFloat - idx),
+                    )
+                    const translateY = (1 - enterProgress) * 100
+                    const scale = 1 - coverProgress * 0.04
+                    const dim = 1 - coverProgress * 0.28
+
+                    return (
                       <div
-                        className="panel-progress-fill"
+                        key={step.step}
+                        className="process-photo-layer"
                         style={{
-                          width: `${((activeStep + 1) / processSteps.length) * 100}%`,
+                          zIndex: idx + 1,
+                          transform: `translate3d(0, ${translateY}%, 0) scale(${scale})`,
+                          filter: `brightness(${dim})`,
                         }}
-                      />
-                    </div>
-                  </div>
+                      >
+                        <img
+                          src={encodeURI(step.image)}
+                          alt={step.title}
+                          className="process-photo-img"
+                        />
+                      </div>
+                    )
+                  })}
                 </div>
               </Reveal>
             </div>
