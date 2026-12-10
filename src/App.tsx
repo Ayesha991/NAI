@@ -507,12 +507,10 @@ export function App() {
                 <Reveal key={project.id} delay={idx * 90} className="project-card-wrap">
                   <article className="project-card">
                     <ProjectGraphic
-                      category={project.category}
                       image={encodeURI(project.image)}
                       name={project.name}
                     />
                     <div className="project-body">
-                      <h3>{project.name}</h3>
                       <p>
                         {project.location} · {project.scope}
                       </p>

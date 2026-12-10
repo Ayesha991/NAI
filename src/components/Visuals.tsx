@@ -101,11 +101,9 @@ export function SectorGraphic({ id }: { id: SectorItem['id'] }) {
 }
 
 export function ProjectGraphic({
-  category,
   image,
   name,
 }: {
-  category: string
   image: string
   name: string
 }) {
@@ -113,7 +111,6 @@ export function ProjectGraphic({
     <div className="project-media">
       <img src={image} alt={name} className="project-photo" loading="lazy" />
       <div className="project-photo-overlay" aria-hidden="true" />
-      <span className="project-category-pill">{category}</span>
     </div>
   )
 }
