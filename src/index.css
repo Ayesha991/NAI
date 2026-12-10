@@ -1,0 +1,64 @@
+:root {
+  --green: #00BF63;
+  --green-dark: #00a354;
+  --green-soft: #eef8f2;
+  --green-tint: rgba(0, 191, 99, 0.12);
+  --black: #000000;
+  --surface-dark: #0a0d0b;
+  --surface-dark-2: #121714;
+  --white: #ffffff;
+  --text: #475569;
+  --text-dark: #000000;
+  --border: #e5e7eb;
+  --border-dark: rgba(255, 255, 255, 0.14);
+
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --scroll-y: 0px;
+  --scroll-pct: 0;
+
+  font: 16px/1.6 var(--sans);
+  color: var(--text);
+  background: var(--white);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
