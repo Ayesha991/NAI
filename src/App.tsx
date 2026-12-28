@@ -625,7 +625,7 @@ export function App() {
                     <div className="success-badge">✓</div>
                     <h3>{t.contact.successTitle}</h3>
                     <p>
-                      {t.contact.successBodyPrefix} <strong>{formData.name}</strong>
+                      {t.contact.successBodyPrefix} <strong>{formData.name}</strong>.{' '}
                       {t.contact.successBodyMid}{' '}
                       <strong dir="ltr">{formData.phone}</strong>{' '}
                       {t.contact.successBodySuffix}
