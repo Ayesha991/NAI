@@ -126,6 +126,7 @@ export function App() {
     message: '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
 
   function scrollToSection(id: string) {
@@ -136,14 +137,30 @@ export function App() {
     }
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (!formData.name.trim() || !formData.phone.trim()) {
       setFormError(t.contact.error)
       return
     }
     setFormError('')
-    setSubmitted(true)
+    setSubmitting(true)
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to send message.')
+      }
+      setSubmitted(true)
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Failed to send message.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -699,8 +716,8 @@ export function App() {
                       />
                     </div>
 
-                    <button type="submit" className="btn btn-primary btn-submit">
-                      {t.contact.submit}
+                    <button type="submit" className="btn btn-primary btn-submit" disabled={submitting}>
+                      {submitting ? 'Sending...' : t.contact.submit}
                     </button>
                   </form>
                 )}
