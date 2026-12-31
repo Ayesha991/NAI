@@ -613,7 +613,14 @@ export function App() {
 
                 <div className="contact-detail-item">
                   <span className="contact-label">{t.contact.officeLabel}</span>
-                  <p className="contact-value-text">{t.office}</p>
+                  <a
+                    className="contact-value-text"
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.office)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t.office}
+                  </a>
                 </div>
               </div>
             </Reveal>
@@ -741,6 +748,16 @@ export function App() {
           <div className="footer-meta">
             <p>{t.copyright}</p>
             <p className="footer-license">{t.licenseNote}</p>
+            <p className="footer-credit">
+              Developed by{' '}
+              <a
+                href="https://www.linkedin.com/in/asaddiqa/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ayesha Saddiqa
+              </a>
+            </p>
           </div>
         </div>
       </footer>
