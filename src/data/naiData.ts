@@ -44,8 +44,8 @@ export const companyInfo = {
   phone: '+971 50 996 6893',
   phoneHref: 'tel:+971509966893',
   whatsappHref: 'https://wa.me/971509966893',
-  email: 'n.alitqan2025@gmail.com',
-  emailHref: 'mailto:n.alitqan2025@gmail.com',
+  email: 'info@naitechnical.com',
+  emailHref: 'mailto:info@naitechnical.com',
   office:
     'Office M12-144, Mohammed Salem Buti Al Falasi Building, Hor Al Anz East, Dubai, UAE',
   licenseNote: 'Licensed by Dubai Economy and Tourism',
